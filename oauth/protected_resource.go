@@ -79,11 +79,7 @@ func NewProtectedResourceHandler(config *config.Config) http.Handler {
 					return
 				}
 			} else {
-				if config.Authorization.ServerMetadataProxyEnabled {
-					response.AuthorizationServers = []string{config.Host.String()}
-				} else {
-					response.AuthorizationServers = []string{config.Authorization.Server}
-				}
+				response.AuthorizationServers = []string{config.Authorization.Server}
 			}
 
 			resourceURL, _ := url.Parse(config.Host.String())
